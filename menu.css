@@ -1,0 +1,259 @@
+/* CSS Custom Properties for consistent theming */
+:root {
+    --primary-color: #2c5530;
+    --primary-light: #88b89e;
+    --accent-color: #7eba9a;
+    --text-primary: #2c2c2c;
+    --text-secondary: #666;
+    --text-light: #888;
+    --background-primary: #ffffff;
+    --background-overlay: rgba(255, 255, 255, 0.95);
+    --background-menu: rgba(255, 235, 171, 0.95);
+    --border-color: #e0e0e0;
+    --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+    --border-radius-small: 8px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('menu.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header section */
+.head {
+    background: var(--background-overlay);
+    backdrop-filter: blur(20px);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    margin: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.head::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+}
+
+.head h1 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.head p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Menu container */
+.menu {
+    background: var(--background-menu);
+    backdrop-filter: blur(20px);
+    padding: var(--spacing-2xl);
+    margin: 0 var(--spacing-lg) var(--spacing-2xl);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    flex: 1;
+}
+
+/* Menu sections */
+.items {
+    margin-bottom: var(--spacing-2xl);
+    background: var(--background-primary);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-small);
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.items:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.items h2 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: var(--spacing-sm);
+    font-weight: 700;
+    text-align: center;
+    position: relative;
+}
+
+.items h2::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+
+/* Menu items */
+.items ul {
+    list-style: none;
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.items li {
+    font-size: 1.1rem;
+    padding: var(--spacing-lg);
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: var(--border-radius-small);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.items li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(136, 184, 158, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.items li:hover::before {
+    left: 100%;
+}
+
+.items li:hover {
+    background: var(--background-primary);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-light);
+    border-color: var(--accent-color);
+}
+
+.items li strong {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.items li span {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, var(--text-primary) 0%, #1a1a1a 100%);
+    color: white;
+    text-align: center;
+    padding: var(--spacing-lg);
+    font-size: 0.9rem;
+    margin-top: auto;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .menu {
+        margin: 0 var(--spacing-sm) var(--spacing-lg);
+        padding: var(--spacing-lg);
+    }
+    
+    .head {
+        margin: var(--spacing-sm);
+        padding: var(--spacing-xl);
+    }
+    
+    .items {
+        padding: var(--spacing-lg);
+    }
+    
+    .items li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+    
+    .items li span {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .items h2 {
+        font-size: 1.5rem;
+    }
+    
+    .items li {
+        font-size: 1rem;
+        padding: var(--spacing-md);
+    }
+    
+    .items li strong {
+        font-size: 1rem;
+    }
+    
+    .items li span {
+        font-size: 1.1rem;
+    }
+}
